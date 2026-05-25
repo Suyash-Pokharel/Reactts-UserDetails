@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* LIGHT MODE */
+  :root {
+    --primary: hsl(185, 81%, 30%);
+    --secondary: hsl(205, 70%, 50%);
+
+    --background: hsl(220, 25%, 97%);
+    --surface: hsl(0, 0%, 100%);
+    --surface-highlight: hsl(220, 20%, 95%);
+
+    --text-main: hsl(216, 28%, 18%);
+    --text-secondary: hsl(218, 15%, 45%);
+
+    --success: hsl(150, 60%, 40%);
+    --warning: hsl(45, 93%, 47%);
+    --error: hsl(0, 75%, 55%);
+
+    --border: hsl(220, 20%, 90%);
+    --border-focus: var(--primary);
+
+    --shadow-color: hsla(220, 30%, 85%, 0.5);
+  }
+
+  body {
+    @apply bg-background text-text-main antialiased transition-colors duration-300;
+  }
+}
+
+@theme {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-highlight: var(--surface-highlight);
+  --color-text-main: var(--text-main);
+  --color-text-secondary: var(--text-secondary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-border: var(--border);
+  --color-border-focus: var(--border-focus);
+}
+
+@layer components {
+  .inline-error {
+    @apply ml-2 text-xs font-bold text-error;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-3 rounded-lg bg-background border text-text-main placeholder:text-text-secondary/50 focus:outline-none focus:ring-2 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-surface-highlight;
+  }
+
+  .input-default {
+    @apply border-border focus:border-primary focus:ring-primary/50;
+  }
+
+  .input-error {
+    @apply border-error focus:border-error focus:ring-error/30;
+  }
+}
+
+@layer utilities {
+  @keyframes smoothFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .load-step-1 {
+    opacity: 0;
+    animation: smoothFadeIn 0.5s ease-out forwards;
+  }
+
+  .load-step-2 {
+    opacity: 0;
+    animation: smoothFadeIn 0.5s ease-out 0.15s forwards;
+  }
+
+  .load-step-3 {
+    opacity: 0;
+    animation: smoothFadeIn 0.5s ease-out 0.3s forwards;
+  }
+}
